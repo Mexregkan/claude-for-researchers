@@ -52,8 +52,8 @@ and check each coefficient against direct integration of the equation of motion.
 In chat replies, do NOT use LaTeX markup ($...$, \frac, \xi, etc.) — it does not
 render in Claude Code's chat window. Write math in plain Unicode:
   ξ, μ, σ, Γ, ζ, ∑, ∏, ∫, √, ½, →, ≈, ≠, ≤, ⇒
-  subscripts: T_0, θ_0, s_i
-  powers: e^{-π t}, τ^{-2}
+  single subscripts/superscripts (one char): T₀, θ₀, sᵢ, x², yⁿ
+  multi-char sub/superscripts: M_{ab}, e^{-π t}, τ^{-2}
 LaTeX belongs ONLY inside .tex files.
 
 ## Skills
