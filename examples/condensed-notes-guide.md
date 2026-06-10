@@ -106,7 +106,7 @@ date is useless. Treat syncing it as part of the cost of every new result.
 
 Bad (too much context, wrong level of detail):
 
-> In §7 of main.tex, after a lengthy computation involving energy conservation and
+> In §7 of manuscript.tex, after a lengthy computation involving energy conservation and
 > the substitution sin(θ/2) = k sin φ, we found that the period of a pendulum released
 > from rest at the angle θ₀ equals...
 
@@ -116,5 +116,5 @@ Good (self-contained, exact, no derivation):
 > T(θ₀) = 4√(ℓ/g) K(k) with k = sin(θ₀/2), for 0 < θ₀ < π,
 > where K is the complete elliptic integral of the first kind (eq. defK).
 > As θ₀ → 0 this gives T₀ = 2π√(ℓ/g).
-> Proved: energy conservation and one substitution, main.tex sec:period.
+> Proved: energy conservation and one substitution, manuscript.tex sec:period.
 > Status: ESTABLISHED.
