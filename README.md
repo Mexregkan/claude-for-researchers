@@ -41,7 +41,7 @@ This guide serves two audiences at once, so it is organised in parts:
 **[Part II: The core workflow](#part-ii-the-core-workflow)** — *the heart of the guide, for everyone*
 
 5. [CLAUDE.md: the most important file](#claudemd-the-most-important-file)
-6. [The dual-document pattern: manuscript.tex and brief.tex](#the-dual-document-pattern-manuscripttex-and-brieftex)
+6. [The dual-document pattern: workbook.tex and brief.tex](#the-dual-document-pattern-workbooktex-and-brieftex)
 7. [Session continuity: next-session-prompts.md](#session-continuity-next-session-promptsmd)
 8. [Session length and context limits](#session-length-and-context-limits)
 9. [Skills: reusable procedures](#skills-reusable-procedures)
@@ -242,7 +242,7 @@ running any shell commands. No permission prompts will appear.
 >    using `examples/CLAUDE-template.md` from that repo as the template.
 >    Fill in the Conventions, File map, and Current status sections from what I told you.
 > 5. Copy `next-session-prompts.md` from the starter package into the project root.
-> 6. If `manuscript.tex` does not already exist, copy `starter/manuscript.tex` from that repo
+> 6. If `workbook.tex` does not already exist, copy `starter/workbook.tex` from that repo
 >    as a stub. Do not overwrite an existing file.
 > 7. If `brief.tex` does not already exist, copy `starter/brief.tex` from
 >    that repo as a stub. Do not overwrite an existing file.
@@ -408,8 +408,9 @@ Example:
 ```
 - brief.tex — 20-page self-contained reference; READ FIRST in every new session.
   Contains all current results, key formulas, and open problems. No proofs.
-- manuscript.tex — the full paper draft (~250 pages). Authoritative record; everything
-  established is here in full detail. Too large to read in full — grep or use section labels.
+- workbook.tex — the full working record (~100–300 pages). Every proof, derivation,
+  failed attempt, and discussion goes here in complete detail. Too large to read in
+  full — grep or use section labels.
 - next-session-prompts.md — task log. Top = next task; bottom = DONE log.
 - numerics/ — computation scripts. numerics/README.md explains each file.
 ```
@@ -515,8 +516,8 @@ below for what skills are. A one-line description per skill is enough here.
 Example:
 ```
 ## Skills
-- /latex-compile — compile manuscript.tex or brief.tex, fix errors and overfull boxes.
-- /sync-condensed — propagate new results from manuscript.tex to brief.tex.
+- /latex-compile — compile workbook.tex or brief.tex, fix errors and overfull boxes.
+- /sync-condensed — propagate new results from workbook.tex to brief.tex.
 - /verify-residue — check a specific residue computation against the formula.
 ```
 
@@ -530,12 +531,12 @@ default is far too terse for most mathematical writing.
 
 Example (verbose style):
 ```
-## Writing style in manuscript.tex (NON-NEGOTIABLE)
-manuscript.tex is the authoritative, comprehensive record. Show every step of every
+## Writing style in workbook.tex (NON-NEGOTIABLE)
+workbook.tex is the authoritative, comprehensive record. Show every step of every
 calculation. State each substitution, each application of the functional equation,
 each sign and factor-of-two choice — explicitly, in its own sentence. Never collapse
 a multi-step manipulation into "one finds" or "a short computation gives." If in
-doubt, over-explain. A reader must be able to reconstruct every result from manuscript.tex
+doubt, over-explain. A reader must be able to reconstruct every result from workbook.tex
 alone, with no external notes and no gaps.
 ```
 
@@ -629,13 +630,13 @@ mean. It will often guess wrong in exactly the way that is hardest to catch — 
 plausible-looking sign or normalisation error.
 
 **Instructions given once and forgotten.** Things like "write math in plain Unicode
-in chat" or "show every step in manuscript.tex" need to be in CLAUDE.md permanently, not
+in chat" or "show every step in workbook.tex" need to be in CLAUDE.md permanently, not
 said once in conversation. Claude does not remember conversation instructions between
 sessions.
 
 ---
 
-## The dual-document pattern: manuscript.tex and brief.tex
+## The dual-document pattern: workbook.tex and brief.tex
 
 ### The problem
 
@@ -655,10 +656,11 @@ solve it by making CLAUDE.md longer — a CLAUDE.md that attempts to summarise a
 
 Maintain two documents in parallel:
 
-**The main document** (`manuscript.tex` or equivalent) is your full, authoritative record.
-Everything established goes here in complete detail. Theorems with proofs.
-Derivations step by step. Numerical results with methods and validation. Corrections
-clearly stated. This document is verbose by design. It is written for a human reader
+**The workbook** (`workbook.tex`) is your full, detailed working record — a research
+journal in LaTeX. Everything goes here: proofs, derivations, failed attempts,
+discussions, corrections, numerical experiments, and your thinking as it develops.
+This document is deliberately verbose. It is not a paper draft; it is the place where
+you work things out in writing. It is written for a human reader
 who wants to understand everything, and it is the record you would submit for
 publication. Claude does not read this document in full each session — it is too long.
 Instead, Claude navigates it with `grep` and targeted reads when it needs a specific
@@ -694,9 +696,9 @@ The reason for this completeness is practical, not pedantic. A result you "know"
 but did not write down will be forgotten when the context rolls over. The main
 document is what survives.
 
-### Structuring manuscript.tex so Claude can navigate it
+### Structuring workbook.tex so Claude can navigate it
 
-Claude does not read `manuscript.tex` from top to bottom each session. It navigates
+Claude does not read `workbook.tex` from top to bottom each session. It navigates
 with `grep` and targeted reads, jumping to whatever section is relevant right now.
 Two things make this work or fail:
 
@@ -717,12 +719,12 @@ write them and save significant friction later.
 
 ### Corrections must replace, not append
 
-This is a non-negotiable rule: if you discover that something in `manuscript.tex` is
+This is a non-negotiable rule: if you discover that something in `workbook.tex` is
 wrong, **correct it in place**. Do not write a new paragraph further on saying
 "earlier I claimed X but actually Y." Delete or replace the wrong content.
 
 The reason is specific to how Claude uses the document. Claude reads different parts
-of `manuscript.tex` in different sessions — it does not read everything. If the wrong
+of `workbook.tex` in different sessions — it does not read everything. If the wrong
 version stays in the file and the correction is only a few pages later, there is a
 real risk that Claude reads the wrong statement in a future session and never
 encounters the correction. It will then work from incorrect information, confidently.
@@ -832,7 +834,7 @@ only the condensed document cannot understand what the project has established,
 it is not doing its job. Every result should be understandable without reference
 to the main document, even if the main document is where the proof lives.
 
-**Corrections in manuscript.tex are appended rather than replaced.** This is the most
+**Corrections in workbook.tex are appended rather than replaced.** This is the most
 dangerous mistake. If you write "earlier I said X, but actually Y" at the end of
 a section, a later Claude session may read only the beginning of that section and
 work from X, never seeing the correction. Wrong content must be replaced in place,
@@ -920,7 +922,7 @@ Every completed task gets a brief entry at the bottom of the file:
 ```
 ### 2026-06-04 — Pendulum period: c_2 check
 Result: Ratio 1.0003 at three amplitudes θ₀ = 0.2, 0.3, 0.4.
-Files changed: numerics/period_c2.py, manuscript.tex sec:period
+Files changed: numerics/period_c2.py, workbook.tex sec:period
 Notes: c_2 validated; the higher coefficients are read off the expansion of K.
 ```
 
@@ -955,7 +957,7 @@ the session, but not the full detail. Nuanced reasoning, exploratory back-and-fo
 and intermediate steps that were never written anywhere else are compressed or
 dropped. For software work this is usually fine. For research, it can matter: if
 you worked through a subtle argument in conversation and never wrote it into
-`manuscript.tex`, compaction may reduce it to a one-line summary and lose the subtlety.
+`workbook.tex`, compaction may reduce it to a one-line summary and lose the subtlety.
 The practical implication: write important results and reasoning into your documents
 *before* the session gets long, not after.
 
@@ -1009,11 +1011,11 @@ you maintain, without carrying the noise of the previous one.
 
 ### Why the workflow in this guide is designed around this
 
-Most of what this guide recommends — `manuscript.tex`, `brief.tex`, and
+Most of what this guide recommends — `workbook.tex`, `brief.tex`, and
 `next-session-prompts.md` — exists specifically to make closing a session
 painless.
 
-`manuscript.tex` is the permanent record. Closing a session does not lose work, because
+`workbook.tex` is the permanent record. Closing a session does not lose work, because
 everything established is already written down in full.
 
 `brief.tex` is the orientation document. A new session reads it first and
@@ -1051,7 +1053,7 @@ specific procedures you want to run on demand.
 ### Why skills are useful
 
 Without skills, you find yourself typing the same instructions over and over:
-"Compile manuscript.tex, fix any errors, tell me the page count and any overfull boxes."
+"Compile workbook.tex, fix any errors, tell me the page count and any overfull boxes."
 With a skill, you type `/latex-compile` and Claude does exactly that procedure,
 exactly the same way, every time.
 
@@ -1160,7 +1162,7 @@ Compile a LaTeX document, fix errors and overfull hboxes, and report the result.
 After any edit to a .tex file. Also invoke before committing.
 
 ## Input
-The user may specify a file: `/latex-compile brief.tex`. Default: manuscript.tex.
+The user may specify a file: `/latex-compile brief.tex`. Default: workbook.tex.
 
 ## Steps
 
@@ -1377,7 +1379,7 @@ Add this to your CLAUDE.md:
 ## AI-generated outputs
 All plots, tables, and numerical outputs Claude produces go in numerics/generated/
 or figures/generated/ until I have reviewed them and traced them to a committed
-script. Never include generated/ outputs in manuscript.tex without my explicit instruction.
+script. Never include generated/ outputs in workbook.tex without my explicit instruction.
 ```
 
 ---
@@ -1785,7 +1787,7 @@ project root. It gives you everything you need in the right place, ready to fill
 starter/
 ├── CLAUDE.md                        ← fill in your project details
 ├── next-session-prompts.md          ← session continuity log
-├── manuscript.tex                         ← LaTeX stub (overwrite with your own if you have one)
+├── workbook.tex                         ← LaTeX stub (overwrite with your own if you have one)
 ├── brief.tex                    ← condensed notes stub (overwrite if you have one)
 └── .claude/
     ├── settings.json                ← permissions + hooks
@@ -1813,7 +1815,7 @@ in Part I.
 |------|------------|
 | [`starter/CLAUDE.md`](starter/CLAUDE.md) | Starting CLAUDE.md for any research project, with all sections and explanatory comments |
 | [`starter/next-session-prompts.md`](starter/next-session-prompts.md) | Session log template with format examples |
-| [`starter/manuscript.tex`](starter/manuscript.tex) | Minimal working LaTeX stub: preamble, theorem environments, skeleton sections — fill in or overwrite with your own |
+| [`starter/workbook.tex`](starter/workbook.tex) | LaTeX stub for the working record: preamble, theorem environments, skeleton sections — the research journal where proofs, derivations, and discussions live |
 | [`starter/brief.tex`](starter/brief.tex) | Condensed notes stub with status tags (ESTABLISHED/CONJECTURED/OPEN) and cross-reference structure — fill in as results accumulate |
 | [`starter/.claude/settings.json`](starter/.claude/settings.json) | Annotated generic settings: permissions for research tools + hooks for pre-compact, dual-remote push, and promise-checker |
 | [`starter/.claude/hooks/pre-compact.sh`](starter/.claude/hooks/pre-compact.sh) | Pre-compact hook: timestamps CLAUDE.md and snapshots the task log before context compression |

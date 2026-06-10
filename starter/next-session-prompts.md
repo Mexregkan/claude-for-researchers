@@ -27,13 +27,13 @@ last result? Why is this the next thing to do?]
 **What to do:**
 [Precise instruction. Name the file, the section, the equation. Don't say
 "work on the period series" — say "compute the third coefficient of the period series
-using eq (defK) in sec:period of manuscript.tex, then update brief.tex §4 to match."]
+using eq (defK) in sec:period of workbook.tex, then update brief.tex §4 to match."]
 
 **Success criterion:**
 [What does done look like? A number, a passing test, a compiled document,
 a specific sentence written?]
 
-**Files involved:** `manuscript.tex`, `brief.tex`, `numerics/script.py`
+**Files involved:** `workbook.tex`, `brief.tex`, `numerics/script.py`
 
 ---
 
@@ -47,7 +47,7 @@ a specific sentence written?]
 <!-- Anything Claude should check at session start: venv path, model to use, etc. -->
 
 - Run scripts as: `numerics/venv/bin/python numerics/<script>.py`
-- Compile: `pdflatex -interaction=nonstopmode manuscript.tex` (twice for TOC)
+- Compile: `pdflatex -interaction=nonstopmode workbook.tex` (twice for TOC)
 - Check run log: `tail -f numerics/run.log`
 
 ---
