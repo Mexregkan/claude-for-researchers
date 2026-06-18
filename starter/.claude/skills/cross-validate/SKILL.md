@@ -1,3 +1,8 @@
+---
+name: cross-validate
+description: "Format a result, derivation, or numerical value for independent verification by a second model. Use when you want a cross-check on an important or contested result."
+---
+
 # /cross-validate
 
 Format a physics or mathematics claim for cross-model validation.
