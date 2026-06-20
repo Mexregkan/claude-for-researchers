@@ -322,6 +322,8 @@ soften it.
 > - `code --install-extension wolfbook.wolfbook` (only if I use Mathematica)
 > - `curl -fsSL https://raw.githubusercontent.com/Mexregkan/claude-for-researchers/main/scripts/patch-wolfbook-splitter.py | python3 -`
 >   (only if I use Mathematica — fixes Wolfbook's comment-split bug; reload the VS Code window after)
+> - `curl -fsSL https://raw.githubusercontent.com/Mexregkan/claude-for-researchers/main/scripts/apply-notebook-ux.py | python3 -`
+>   (only if I use Mathematica — notebook word wrap + Mathematica-style section-folding keybindings; reload the VS Code window after)
 > - `git init` (only if this is not already a git repo)
 
 **Step 5 — Approve the one-time install prompts.** Claude writes all the files
@@ -1555,6 +1557,19 @@ Code window afterward, and re-run after any Wolfbook update). See
 explanation and the manual one-line edit. The `/nb-to-wolfbook` skill already avoids the
 bug by putting each statement on one line; this patch is the belt-and-braces version.
 
+**Notebook word wrap and section folding.** Two VS Code quality-of-life fixes for `.wb` (or
+any) notebooks: long cell lines *wrap* instead of scrolling sideways, and you can *collapse a
+whole section* the way you double-click a section bracket in Mathematica. Both configure VS
+Code itself, not the Wolfbook extension, so they survive extension updates. The non-obvious
+part is word wrap: the key that wraps notebook *cell* editors **without** also wrapping your
+`.tex`/`.py`/`.md` files is `notebook.editorOptionsCustomizations` — the plain `editor.wordWrap`
+wraps every file, and the language-scoped `"[wolfram]"` form doesn't reach cells at all. Word
+wrap ships on by default in the starter's `.vscode/settings.json`; running
+`python3 scripts/apply-notebook-ux.py` also installs the section-folding keybindings
+(`Ctrl+Alt+[`/`]`, mac `⌥⌘[`/`]`) and is idempotent and `--revert`able. See
+[`docs/wolfbook-notebook-ux.md`](docs/wolfbook-notebook-ux.md) for the full why and a manual
+install.
+
 **If your collaborators use Mathematica desktop**, you can keep a paired `.nb` file
 in sync automatically. The `/sync-wb-nb` skill (included in the starter) propagates
 every edit you make in the `.wb` into the corresponding `.nb`, using a wolframscript
@@ -2104,6 +2119,8 @@ starter/
 ├── workbook.tex                     ← LaTeX stub for the working record (overwrite if you have one)
 ├── brief.tex                        ← condensed-reference stub (overwrite if you have one)
 ├── .gitignore                       ← ignores Overleaf clone, LaTeX/Python artifacts
+├── .vscode/
+│   └── settings.json               ← word wrap for notebook cells only (not your .tex/.py files)
 ├── scripts/
 │   └── git-push-both.sh             ← (opt-in) dual-remote push; enable via the PostToolUse hook
 └── .claude/
@@ -2137,7 +2154,8 @@ in Part I.
 | [`starter/next-session-prompts.md`](starter/next-session-prompts.md) | Session log template with format examples |
 | [`starter/workbook.tex`](starter/workbook.tex) | LaTeX stub for the working record: preamble, theorem environments, skeleton sections — the research journal where proofs, derivations, and discussions live |
 | [`starter/brief.tex`](starter/brief.tex) | Condensed-reference stub with status tags (ESTABLISHED/CONJECTURED/OPEN) and cross-reference structure — fill in as results accumulate |
-| [`starter/.gitignore`](starter/.gitignore) | Ignore rules: Overleaf clone, LaTeX build artifacts, Python/Wolfram scratch, generated outputs |
+| [`starter/.gitignore`](starter/.gitignore) | Ignore rules: Overleaf clone, LaTeX build artifacts, Python/Wolfram scratch, generated outputs (tracks `.vscode/settings.json`, ignores other VS Code state) |
+| [`starter/.vscode/settings.json`](starter/.vscode/settings.json) | Word wrap for notebook *cells only* (`notebook.editorOptionsCustomizations`), so `.tex`/`.py`/`.md` files are left alone (see `docs/wolfbook-notebook-ux.md`) |
 | [`starter/.claude/settings.json`](starter/.claude/settings.json) | Annotated generic settings: permissions that allow routine commands, ask before anything dangerous, and block nothing by default + hooks for pre-compact, dual-remote push, and promise-checker |
 | [`starter/.claude/hooks/pre-compact.sh`](starter/.claude/hooks/pre-compact.sh) | Pre-compact hook: timestamps CLAUDE.md and snapshots the task log before context compression |
 | [`starter/.claude/skills/latex-compile/SKILL.md`](starter/.claude/skills/latex-compile/SKILL.md) | Skill: compile LaTeX, fix every error and aesthetic issue (overfull boxes, fonts, widows), and gate on broken `\ref`/`\cite` so a dead reference (`??`/`[?]`) can't ship silently |
@@ -2155,6 +2173,8 @@ in Part I.
 | [`scripts/readme-latex-check.sh`](scripts/readme-latex-check.sh) | Scan a README for LaTeX commands that GitHub's MathJax does not support |
 | [`scripts/patch-wolfbook-splitter.py`](scripts/patch-wolfbook-splitter.py) | Patch Wolfbook's cell splitter so a `(* … *)` comment after an operator can't tear a statement in two (idempotent, backs up, `--revert`/`--dry-run`) |
 | [`docs/wolfbook-comment-split-fix.md`](docs/wolfbook-comment-split-fix.md) | Full explanation of the Wolfbook comment-split bug and the patch (with the manual one-line edit) |
+| [`scripts/apply-notebook-ux.py`](scripts/apply-notebook-ux.py) | Enable notebook word wrap + Mathematica-style section-folding keybindings across VS Code / Cursor / VSCodium / Windsurf (idempotent, backs up, `--revert`/`--dry-run`) |
+| [`docs/wolfbook-notebook-ux.md`](docs/wolfbook-notebook-ux.md) | Why notebook word wrap needs the cell-scoped `notebook.editorOptionsCustomizations` key, how built-in section folding works, and how to install both |
 
 ---
 
